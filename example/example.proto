@@ -1,0 +1,189 @@
+syntax = "proto3";
+
+package example;
+
+option go_package = "./gen";
+
+import "google/protobuf/field_mask.proto";
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/duration.proto";
+import "google/type/latlng.proto";
+
+message Types {
+  string secret_val = 1[debug_redact = true];
+
+  // Scalar Value Types
+  // https://developers.google.com/protocol-buffers/docs/proto#scalar
+  double double_val = 2;
+  float float_val = 3;
+  int32 int32_val = 4;
+  int64 int64_val = 5;
+  uint32 uint32_val = 6;
+  uint64 uint64_val = 7;
+  sint32 sint32_val = 8;
+  sint64 sint64_val = 9;
+  fixed32 fixed32_val = 10;
+  fixed64 fixed64_val = 11;
+  sfixed32 sfixed32_val = 12;
+  sfixed64 sfixed64_val = 13;
+  bool bool_val = 14;
+  string string_val = 15;
+  bytes bytes_val = 16;
+
+  // Enumerations
+  // https://developers.google.com/protocol-buffers/docs/proto#enum
+  enum Enum {
+    ENUM_0 = 0;
+    ENUM_1 = 1;
+    ENUM_2 = 2;
+  }
+  Enum enum_val = 17;
+
+  // Other Message Types
+  // https://developers.google.com/protocol-buffers/docs/proto#other
+  OtherType1 other_type_val = 18;
+
+  // Nested Types
+  // https://developers.google.com/protocol-buffers/docs/proto#nested
+  message NestedType {
+    string nested_string_val = 1;
+    google.protobuf.FieldMask nested_secret_val = 2;
+  }
+  NestedType nested_type_val = 19;
+  OtherType2.NestedType other_type_nested_type_val = 20;
+
+  // Oneof
+  // https://developers.google.com/protocol-buffers/docs/proto#oneof
+  oneof oneof_val {
+    string oneof_string_val = 21;
+    int64 oneof_int64_val = 22;
+    bool oneof_bool_val = 23;
+  }
+
+  // Maps
+  // https://developers.google.com/protocol-buffers/docs/proto#updating
+  map<string, string> map_val1 = 24;
+  map<string, OtherType1> map_val2 = 25;
+  map<string, string> map_empty_val = 26;
+
+  // Repeated
+  // * Repeated Scalar Values
+  // * Repeated Enumerations
+  // * Repeated MessageTypes
+  // * (Repeated Maps -> NOT supported)
+  // * (Repeated Repeated -> NOT supported)
+  repeated string repeated_val1 = 27;
+  repeated Enum repeated_val2 = 28;
+  repeated OtherType1 repeated_val3 = 29;
+  repeated string repeated_empty_val = 30;
+
+  // TODO wellknown types
+  // https://developers.google.com/protocol-buffers/docs/reference/google.protobuf
+  google.protobuf.Struct struct_val = 31;
+
+  // Camelcasing
+  string _String = 32;
+
+  // Handle Explicit Presence
+  // https://protobuf.dev/programming-guides/field_presence/#presence-in-proto3-apis
+  optional string optional_val = 33;
+  optional string optional_not_present_val = 34;
+  optional Enum optional_enum = 35;
+  optional Enum optional_not_present_enum = 36;
+  optional OtherType3 optional_message = 37;
+  optional OtherType3 optional_not_present_message = 38;
+  OtherType3 present_message = 39;
+  OtherType3 not_present_message = 40;
+  google.protobuf.Timestamp timestamp = 42;  // Timestamp
+  google.protobuf.Duration duration = 43;  // Duration
+  google.type.LatLng location = 44;  // Location latitude and longitude
+  optional int32 optional_int32 = 45;
+  optional int64 optional_int64 = 46;
+}
+
+message OtherType1 {
+  string other_string_val = 1;
+  google.protobuf.FieldMask other_secret_val = 2;
+}
+
+message OtherType2 {
+  message NestedType {
+    string nested_string_val = 1;
+    google.protobuf.FieldMask nested_secret_val = 2;
+  }
+}
+
+message OtherType3 {
+  string val = 1;
+}
+
+message TestMessages {
+  google.protobuf.Timestamp timestamp = 1;  // Timestamp
+  google.protobuf.Duration duration = 2;  // Duration
+  google.type.LatLng location = 3;  // Location latitude and longitude
+  google.protobuf.FieldMask nested_secret_val = 5;
+  google.protobuf.Struct struct_val = 6;
+  repeated google.protobuf.Timestamp repeated_timestamp = 7;
+  repeated google.protobuf.Duration repeated_duration = 8;
+  repeated google.type.LatLng repeated_location = 9;
+  repeated google.protobuf.FieldMask repeated_nested_secret_val = 10;
+  repeated google.protobuf.Struct repeated_struct_val = 11;
+  map<string, google.protobuf.Timestamp> map_timestamp = 12;
+  map<string, google.protobuf.Duration> map_duration = 13;
+  map<string, google.type.LatLng> map_location = 14;
+  map<string, google.protobuf.FieldMask> map_nested_secret_val = 15;
+  map<string, google.protobuf.Struct> map_struct_val = 16;
+  map<string, User> users = 17;
+  map<int32, string> int_to_string = 18;
+}
+
+message TestMap {
+  map<int32, string> int32_map = 1;
+  map<uint32, string> uint32_map = 2;
+  map<int64, string> int64_map = 5;
+  map<uint64, string> uint64_map = 6;
+  map<sint32, string> sint32_map = 7;
+  map<sint64, string> sint64_map = 8;
+  map<fixed32, string> fixed32_map = 9;
+  map<fixed64, string> fixed64_map = 10;
+  map<sfixed32, string> sfixed32_map = 11;
+  map<sfixed64, string> sfixed64_map = 12;
+  map<string, string> string_map = 3;
+  map<bool, string> bool_map = 4;
+  map<int32, User> int32_user_map = 13;
+  map<int64, google.protobuf.Timestamp> timestamp_map = 14;
+}
+
+message User {
+  map<int32, string> int32_map = 1;
+  map<uint32, string> uint32_map = 2;
+  map<int64, string> int64_map = 5;
+  map<uint64, string> uint64_map = 6;
+  map<sint32, string> sint32_map = 7;
+  map<sint64, string> sint64_map = 8;
+  map<fixed32, string> fixed32_map = 9;
+  map<fixed64, string> fixed64_map = 10;
+  map<sfixed32, string> sfixed32_map = 11;
+  map<sfixed64, string> sfixed64_map = 12;
+  map<string, string> string_map = 3;
+  map<bool, string> bool_map = 4;
+  map<int32, Friend> friend_map = 13;
+}
+
+message Friend {
+  string name = 1;
+  int32 age = 2;
+  map<int32, string> address = 3;
+  map<uint32, Others> others = 4;
+}
+
+message Others {
+  map<bool, int32> string_map = 1;
+}
+
+enum TestEnum {
+  ENUM_0 = 0;
+  ENUM_1 = 1;
+  ENUM_2 = 2;
+}

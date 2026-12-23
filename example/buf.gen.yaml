@@ -1,0 +1,21 @@
+version: v2
+managed:
+  enabled: true
+  disable:
+    - file_option: go_package
+      module: buf.build/googleapis/googleapis
+  override:
+    - file_option: go_package_prefix
+      value: github.com/sishui/protoc-gen-zerolog/example/gen
+inputs:
+  - directory: .
+plugins:
+  - remote: buf.build/protocolbuffers/go:v1.36.1
+    out: gen
+    opt: paths=source_relative
+  - local: protoc-gen-zerolog
+    out: gen
+    opt:
+      - paths=source_relative
+      - omitzero=false       #default false, if true, print only non-zero fields in logs
+      - debug_redact=true   #default true, print debug_redact fields in logs
